@@ -1,0 +1,78 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Таблица умножения — тренажёр</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
+header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+main{max-width:940px;margin:0 auto;padding:18px}
+h2{font-size:20px;margin:24px 0 10px;color:#17697F}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
+button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}
+.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
+.n{font-size:13px;color:#5b6b73}
+.big{font-size:32px;text-align:center;margin:18px 0;color:#17697F;font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+input{font:inherit;padding:10px 14px;border:1px solid #E4E0D6;border-radius:10px;background:#fff;width:130px;font-size:20px;text-align:center}
+.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
+.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}
+.bar{height:8px;background:#E4E0D6;border-radius:4px;margin:8px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:#2E7D5B;width:0%;transition:width .3s}
+.q{font-size:15px;margin-bottom:8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opts button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}</style></head>
+<body><header><h1>Таблица умножения</h1><div class="sub">Бесконечная практика случайных примеров + 18 фиксированных задач.</div></header>
+<main><div class="tabs" id="tabs"></div><div id="content"></div></main>
+<script>
+var tabs=document.getElementById('tabs'),content=document.getElementById('content');
+var tabsData=['Случайные','Задачи'];var cur=0;
+function renderTabs(){tabs.innerHTML='';tabsData.forEach(function(n,i){var b=document.createElement('button');b.textContent=n;b.className=(i===cur?'on':'');b.onclick=function(){cur=i;render();};tabs.appendChild(b);});}
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function render(){renderTabs();var c=content;c.innerHTML='';
+ if(cur===0){var d=document.createElement('div');d.innerHTML='<h2>Случайный пример</h2>';
+  var q=document.createElement('div');q.className='big';q.id='q';d.appendChild(q);
+  var row=document.createElement('div');row.className='row';
+  row.innerHTML='<input id="ans" placeholder="?" inputmode="numeric"><button id="chk">Проверить</button><button id="next">Другой пример</button>';
+  d.appendChild(row);
+  var fb=document.createElement('div');fb.className='fb';fb.id='fb';d.appendChild(fb);
+  var sc=document.createElement('div');sc.className='score';sc.innerHTML='Верно: <b id="ok">0</b>, попыток: <b id="tot">0</b>';d.appendChild(sc);
+  var curAns=0,ok=0,tot=0;
+  function newQ(){var a=rnd(2,12),b=rnd(2,12);curAns=a*b;q.textContent=a+' × '+b+' = ?';fb.classList.remove('show');document.getElementById('ans').value='';}
+  document.getElementById('chk').onclick=function(){var v=parseFloat(document.getElementById('ans').value);tot++;
+   if(v===curAns){ok++;fb.innerHTML='<span class="ok">Верно!</span>';document.getElementById('ok').textContent=ok;}
+   else{fb.innerHTML='<span class="bad">Неверно.</span> Правильный ответ: '+curAns;document.getElementById('tot').textContent=tot;}
+   fb.classList.add('show');};
+  document.getElementById('next').onclick=newQ;
+  newQ();c.appendChild(d);}
+ else{var d=document.createElement('div');d.innerHTML='<h2>18 задач</h2>';
+  d.innerHTML+='<div class="bar"><i id="pbar"></i></div><div class="score">Решено: <b id="done">0</b> из 18</div>';
+  var T=[
+   {q:'7 × 8?',a:56,u:'',sol:'56.'},
+   {q:'9 × 6?',a:54,u:'',sol:'54.'},
+   {q:'12 × 12?',a:144,u:'',sol:'144.'},
+   {q:'8 × 7?',a:56,u:'',sol:'56.'},
+   {q:'6 × 9?',a:54,u:'',sol:'54.'},
+   {q:'11 × 11?',a:121,u:'',sol:'121.'},
+   {q:'9 × 9?',a:81,u:'',sol:'81.'},
+   {q:'7 × 7?',a:49,u:'',sol:'49.'},
+   {q:'12 × 7?',a:84,u:'',sol:'84.'},
+   {q:'8 × 8?',a:64,u:'',sol:'64.'},
+   {q:'6 × 6?',a:36,u:'',sol:'36.'},
+   {q:'11 × 9?',a:99,u:'',sol:'99.'},
+   {q:'12 × 8?',a:96,u:'',sol:'96.'},
+   {q:'5 × 12?',a:60,u:'',sol:'60.'},
+   {q:'4 × 11?',a:44,u:'',sol:'44.'},
+   {q:'10 × 10?',a:100,u:'',sol:'100.'},
+   {q:'3 × 12?',a:36,u:'',sol:'36.'},
+   {q:'2 × 12?',a:24,u:'',sol:'24.'}
+  ];
+  var done=0;
+  T.forEach(function(t,i){var x=document.createElement('div');x.className='card';
+   x.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
+   var inp=x.querySelector('input'),fb=x.querySelector('.fb'),btns=x.querySelectorAll('button');
+   btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.textContent='Введи число.';fb.classList.add('show');return;}
+    if(Math.abs(v-t.a)<0.01){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;document.getElementById('done').textContent=done;document.getElementById('pbar').style.width=(done/18*100)+'%';}
+    else{fb.innerHTML='<span class="bad">Неверно.</span> Правильный ответ: '+t.a+'. '+t.sol;}
+    fb.classList.add('show');};
+   btns[1].onclick=function(){fb.innerHTML='<b>Решение.</b> '+t.sol;fb.classList.add('show');};
+   d.appendChild(x);});
+  c.appendChild(d);}
+}
+render();
+<\/script></body></html>
